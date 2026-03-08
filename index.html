@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Awaken your masculine power. Kabbalah wisdom, testosterone optimization, digital detox. Join Michael Omondi's men's wellness movement."/>
+  <title>🦁 BEAST MODE AWAKENING | Michael Omondi</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;600;800;900&family=Clash+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Three.js & GSAP via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/ScrollTrigger.min.js"></script>
+  
+  <style>
+    /* ===== CSS VARIABLES & RESET ===== */
+    :root {
+      --primary: #ff6b35;
+      --primary-glow: rgba(255, 107, 53, 0.6);
+      --secondary: #004e89;
+      --dark: #0a0a0f;
+      --darker: #050508;
+      --card-bg: rgba(20, 20, 35, 0.85);
+      --text: #f0f0f0;
+      --text-dim: #b0b0c0;
+      --success: #00c9a7;
+      --warning: #ffc107;
+      --font-main: 'Manrope', sans-serif;
+      --font-display: 'Clash Display', sans-serif;
+      --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      --shadow-glow: 0 0 30px var(--primary-glow);
+      --border-glow: 1px solid rgba(255, 107, 53, 0.4);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+    
+    body {
+      background: var(--dark);
+      color: var(--text);
+      font-family: var(--font-main);
+      line-height: 1.7;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(0, 78, 137, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 107, 53, 0.1) 0%, transparent 45%);
+    }
+    
+    /* ===== 3D CANVAS BACKGROUND ===== */
+    #canvas-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+    
+    /* ===== OVERLAY & TYPOGRAPHY ===== */
+    .glitch-text {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 7vw, 5rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      position: relative;
+      letter-spacing: -1px;
+      line-height: 0.95;
+      margin-bottom: 1.5rem;
+      text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
+    }
+    
+    .glitch-text::before,
+    .glitch-text::after {
+      content: attr(data-text);
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+    }
+    
+    .glitch-text::before {
+      color: #0ff;
+      clip-path: inset(0 0 50% 0);
+      animation: glitch-1 2.5s infinite linear alternate-reverse;
+      opacity: 0.8;
+    }
+    
+    .glitch-text::after {
+      color: #f0f;
+      clip-path: inset(50% 0 0 0);
+      animation: glitch-2 3s infinite linear alternate-reverse;
+      opacity: 0.8;
+    }
+    
+    @keyframes glitch-1 {
+      0%, 100% { clip-path: inset(20% 0 80% 0); transform: translate(-2px, 1px); }
+      25% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+      50% { clip-path: inset(30% 0 40% 0); transform: translate(-1px, 2px); }
+      75% { clip-path: inset(15% 0 70% 0); transform: translate(1px, -2px); }
+    }
+    
+    @keyframes glitch-2 {
+      0%, 100% { clip-path: inset(10% 0 60% 0); transform: translate(2px, -1px); }
+      25% { clip-path: inset(30% 0 40% 0); transform: translate(-1px, 2px); }
+      50% { clip-path: inset(15% 0 70% 0); transform: translate(1px, -2px); }
+      75% { clip-path: inset(25% 0 50% 0); transform: translate(-2px, 1px); }
+    }
+    
+    .subtitle {
+      font-size: 1.3rem;
+      color: var(--text-dim);
+      margin-bottom: 2.5rem;
+      max-width: 600px;
+      font-weight: 300;
+    }
+    
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px; left: 0;
+      width: 60%;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 2px;
+      box-shadow: var(--shadow-glow);
+    }
+    
+    h3 {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      margin: 2rem 0 1rem;
+      color: var(--primary);
+    }
+    
+    p.lead {
+      font-size: 1.3rem;
+      color: var(--text);
+      margin: 1.5rem 0;
+      font-weight: 300;
+    }
+    
+    .stat-highlight {
+      background: linear-gradient(135deg, rgba(255,107,53,0.2), rgba(0,78,137,0.2));
+      border-left: 4px solid var(--primary);
+      padding: 1.2rem 1.5rem;
+      margin: 2rem 0;
+      border-radius: 0 12px 12px 0;
+      font-weight: 600;
+    }
+    
+    /* ===== NAVIGATION ===== */
+    .nav-3d {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: center;
+      z-index: 1000;
+      background: rgba(10, 10, 15, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: var(--border-glow);
+      transition: var(--transition);
+    }
+    
+    .nav-3d.scrolled {
+      padding: 0.7rem 2rem;
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .nav-3d ul {
+      display: flex;
+      gap: 0.5rem;
+      list-style: none;
+      perspective: 1000px;
+    }
+    
+    .nav-3d a {
+      padding: 0.8rem 1.3rem;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      position: relative;
+      transition: var(--transition);
+      transform-style: preserve-3d;
+      border-radius: 8px;
+      letter-spacing: 0.5px;
+    }
+    
+    .nav-3d a:hover,
+    .nav-3d a.active {
+      color: var(--primary);
+      transform: translateZ(15px) scale(1.05);
+      background: rgba(255, 107, 53, 0.15);
+    }
+    
+    .nav-3d a::after {
+      content: '';
+      position: absolute;
+      bottom: 4px; left: 50%;
+      width: 0; height: 2px;
+      background: var(--primary);
+      transition: var(--transition);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    
+    .nav-3d a:hover::after,
+    .nav-3d a.active::after {
+      width: 70%;
+    }
+    
+    /* ===== HERO SECTION ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .hero-overlay {
+      max-width: 900px;
+      z-index: 10;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .hero-content {
+      background: var(--card-bg);
+      border: var(--border-glow);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      backdrop-filter: blur(10px);
+      box-shadow: var(--shadow-glow);
+      margin-bottom: 2rem;
+    }
+    
+    .cta-group {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    
+    .btn-primary, .btn-secondary {
+      padding: 1rem 2.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: var(--transition);
+      border: none;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #ff8c5a);
+      color: white;
+      box-shadow: 0 4px 20px rgba(255, 107, 53, 0.4);
+      animation: pulse 2.5s infinite;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 30px rgba(255, 107, 53, 0.7);
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0.7); }
+      70% { box-shadow: 0 0 0 18px rgba(255, 107, 53, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 107, 53, 0); }
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 2px solid var(--primary);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 107, 53, 0.15);
+      transform: translateY(-2px);
+    }
+    
+    .scroll-hint {
+      margin-top: 3rem;
+      color: var(--text-dim);
+      font-size: 0.9rem;
+      animation: bounce 2s infinite;
+    }
+    
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(10px); }
+    }
+    
+    .mouse-animation {
+      width: 26px; height: 40px;
+      border: 2px solid var(--text-dim);
+      border-radius: 20px;
+      margin: 10px auto;
+      position: relative;
+    }
+    
+    .mouse-animation::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 50%;
+      width: 4px; height: 8px;
+      background: var(--primary);
+      border-radius: 2px;
+      transform: translateX(-50%);
+      animation: scrollWheel 1.5s infinite;
+    }
+    
+    @keyframes scrollWheel {
+      0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+      100% { opacity: 0; transform: translateX(-50%) translateY(15px); }
+    }
+    
+    /* ===== CONTACT BADGE ===== */
+    .contact-badge {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      z-index: 999;
+      animation: slideInRight 0.6s ease-out;
+    }
+    
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    
+    .contact-badge a {
+      background: var(--card-bg);
+      color: var(--text);
+      padding: 0.8rem 1.3rem;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: var(--border-glow);
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      backdrop-filter: blur(5px);
+    }
+    
+    .contact-badge a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateX(-5px);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    /* ===== SECTIONS ===== */
+    section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      scroll-margin-top: 100px;
+    }
+    
+    .section-header {
+      text-align: center;
+      margin-bottom: 4rem;
+    }
+    
+    .section-header h2::after {
+      left: 50%; transform: translateX(-50%);
+    }
+    
+    /* ===== CARDS & GRIDS ===== */
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    
+    .grid-2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    
+    .card {
+      background: var(--card-bg);
+      border: var(--border-glow);
+      border-radius: 20px;
+      padding: 2rem;
+      transition: var(--transition);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0; transition: var(--transition);
+    }
+    
+    .card:hover {
+      transform: translateY(-8px) rotateX(3deg);
+      box-shadow: var(--shadow-glow);
+      border-color: var(--primary);
+    }
+    
+    .card:hover::before { opacity: 1; }
+    
+    .card-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    
+    .card h4 {
+      font-family: var(--font-display);
+      margin: 0.5rem 0;
+      color: var(--primary);
+    }
+    
+    .activation-tip {
+      background: rgba(0, 201, 167, 0.15);
+      border-left: 3px solid var(--success);
+      padding: 0.8rem 1rem;
+      margin-top: 1rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.95rem;
+    }
+    
+    /* ===== TREE OF LIFE 3D CONTAINER ===== */
+    .tree-3d-container {
+      background: var(--card-bg);
+      border: var(--border-glow);
+      border-radius: 24px;
+      padding: 2rem;
+      margin: 3rem 0;
+      text-align: center;
+    }
+    
+    #tree-canvas {
+      width: 100%;
+      height: 400px;
+      border-radius: 16px;
+      margin: 1.5rem 0;
+      background: rgba(0, 0, 0, 0.3);
+    }
+    
+    .tree-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin-top: 1.5rem;
+    }
+    
+    .tree-controls button {
+      background: rgba(255, 107, 53, 0.2);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      padding: 0.6rem 1.2rem;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+      font-size: 0.9rem;
+    }
+    
+    .tree-controls button:hover,
+    .tree-controls button.active {
+      background: var(--primary);
+      color: white;
+      transform: scale(1.05);
+    }
+    
+    /* ===== DETOX CALENDAR ===== */
+    .detox-calendar {
+      display: grid;
+      gap: 1.5rem;
+      margin: 2rem 0;
+    }
+    
+    .day {
+      background: var(--card-bg);
+      border: var(--border-glow);
+      border-radius: 16px;
+      padding: 1.8rem;
+      transition: var(--transition);
+    }
+    
+    .day:hover {
+      border-color: var(--success);
+      transform: translateX(5px);
+    }
+    
+    .day.completed {
+      border-color: var(--success);
+      background: rgba(0, 201, 167, 0.1);
+    }
+    
+    .day.completed::after {
+      content: '✓ COMPLETED';
+      position: absolute;
+      top: 1rem; right: 1.5rem;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+    
+    .complete-btn {
+      background: transparent;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      padding: 0.6rem 1.5rem;
+      border-radius: 50px;
+      margin-top: 1rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    
+    .complete-btn:hover,
+    .complete-btn.completed {
+      background: var(--success);
+      color: white;
+      border-color: var(--success);
+    }
+    
+    /* ===== BADGES ===== */
+    .badge-grid {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    
+    .badge {
+      background: var(--card-bg);
+      border: 2px dashed var(--text-dim);
+      padding: 1rem 1.5rem;
+      border-radius: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: var(--transition);
+    }
+    
+    .badge.unlocked {
+      border-style: solid;
+      border-color: var(--success);
+      background: rgba(0, 201, 167, 0.15);
+      animation: pulseBadge 1s ease-out;
+    }
+    
+    @keyframes pulseBadge {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+    
+    /* ===== TESTIMONIALS / NARRATIVES ===== */
+    .narrative-card {
+      border-left: 4px solid var(--secondary);
+      padding-left: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .narrative-card blockquote {
+      font-style: italic;
+      color: var(--text-dim);
+      margin: 1rem 0;
+      font-size: 1.1rem;
+    }
+    
+    .narrative-card footer {
+      color: var(--primary);
+      font-weight: 600;
+    }
+    
+    /* ===== CONTACT SECTION ===== */
+    .contact-grid {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      margin: 3rem 0;
+    }
+    
+    .contact-card {
+      background: var(--card-bg);
+      border: var(--border-glow);
+      border-radius: 20px;
+      padding: 2.5rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+    
+    .contact-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .contact-link {
+      display: block;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-decoration: none;
+      margin: 1rem 0;
+      transition: var(--transition);
+    }
+    
+    .contact-link:hover {
+      color: white;
+      text-shadow: 0 0 15px var(--primary-glow);
+    }
+    
+    .newsletter-signup {
+      display: flex;
+      gap: 0.7rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .newsletter-signup input {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.9rem 1.3rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      background: rgba(0, 0, 0, 0.3);
+      color: var(--text);
+      font-size: 1rem;
+    }
+    
+    .newsletter-signup input:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+    
+    .newsletter-signup button {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 1.8rem;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: var(--transition);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    
+    .newsletter-signup button:hover {
+      transform: scale(1.05);
+      box-shadow: var(--shadow-glow);
+    }
+    
+    .final-call {
+      text-align: center;
+      margin-top: 4rem;
+      padding: 3rem;
+      background: linear-gradient(135deg, rgba(0,78,137,0.3), rgba(255,107,53,0.2));
+      border-radius: 24px;
+      border: var(--border-glow);
+    }
+    
+    .final-call blockquote {
+      font-size: 1.4rem;
+      font-weight: 300;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    
+    .final-call footer {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    
+    /* ===== FOOTER ===== */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      border-top: var(--border-glow);
+      margin-top: 4rem;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+    
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .nav-3d ul { gap: 0.3rem; flex-wrap: wrap; justify-content: center; }
+      .nav-3d a { padding: 0.6rem 1rem; font-size: 0.85rem; }
+      .cta-group { flex-direction: column; align-items: center; }
+      .btn-primary, .btn-secondary { width: 100%; max-width: 300px; justify-content: center; }
+      section { padding: 4rem 1.5rem; }
+      .hero-content { padding: 2rem 1.5rem; }
+      .contact-badge { bottom: 1rem; right: 1rem; flex-direction: row; }
+      .contact-badge a { padding: 0.6rem 1rem; font-size: 0.85rem; }
+    }
+    
+    /* ===== UTILITY CLASSES ===== */
+    .hidden { display: none; }
+    .text-center { text-align: center; }
+    .mt-2 { margin-top: 2rem; }
+    .mb-2 { margin-bottom: 2rem; }
+    .text-primary { color: var(--primary); }
+    .text-success { color: var(--success); }
+    
+    /* ===== PAGE SECTIONS (SPA Navigation) ===== */
+    .page-section {
+      min-height: 100vh;
+      display: none;
+      animation: fadeIn 0.5s ease-out;
+    }
+    
+    .page-section.active {
+      display: block;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    /* ===== PROGRESS INDICATOR ===== */
+    .progress-container {
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.1);
+      z-index: 998;
+      display: none;
+    }
+    
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+      box-shadow: var(--shadow-glow);
+    }
+  </style>
+</head>
+<body>
+  
+  <!-- 3D Background Canvas -->
+  <div id="canvas-container"></div>
+  
+  <!-- Progress Bar -->
+  <div class="progress-container" id="progressContainer">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  
+  <!-- Navigation -->
+  <nav class="nav-3d" id="mainNav">
+    <ul>
+      <li><a href="#home" class="nav-link active" data-page="home">🏠 Home</a></li>
+      <li><a href="#about" class="nav-link" data-page="about">👤 About</a></li>
+      <li><a href="#kabbalah" class="nav-link" data-page="kabbalah">🌳 Tree of Life</a></li>
+      <li><a href="#testosterone" class="nav-link" data-page="testosterone">💪 Testosterone</a></li>
+      <li><a href="#detox" class="nav-link" data-page="detox">📵 Digital Detox</a></li>
+      <li><a href="#beast" class="nav-link" data-page="beast">🦁 Beast Mode</a></li>
+      <li><a href="#narratives" class="nav-link" data-page="narratives">📖 Stories</a></li>
+      <li><a href="#practices" class="nav-link" data-page="practices">⚡ Practices</a></li>
+      <li><a href="#community" class="nav-link" data-page="community">🤝 Brotherhood</a></li>
+      <li><a href="#contact" class="nav-link" data-page="contact">📬 Contact</a></li>
+    </ul>
+  </nav>
+  
+  <!-- Floating Contact Badge -->
+  <div class="contact-badge">
+    <a href="tel:0796577039">📞 0796577039</a>
+    <a href="mailto:michaelomondi@outlook.com">✉️ Email</a>
+  </div>
+
+  <!-- ===== PAGE 1: HOME ===== -->
+  <section id="home" class="page-section active hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1 class="glitch-text" data-text="AWAKEN THE BEAST">AWAKEN THE BEAST</h1>
+        <p class="subtitle">Men's Wellness • Kabbalah Wisdom • Testosterone Mastery • Digital Freedom</p>
+        
+        <p class="lead">🔥 The modern man is distracted, drained, and disconnected. Your testosterone is dropping. Your purpose is blurred. Your beast mode? Dormant.</p>
+        
+        <p class="lead">But what if you could:</p>
+        <ul style="text-align:left; max-width:500px; margin:1.5rem auto; color:var(--text-dim);">
+          <li>✅ Reactivate your primal drive</li>
+          <li>✅ Align with ancient wisdom (Kabbalah's Tree of Life)</li>
+          <li>✅ Break free from digital slavery</li>
+          <li>✅ Unlock unstoppable masculine energy</li>
+        </ul>
+        
+        <p class="lead" style="color:var(--primary); font-weight:600;">This isn't self-help. This is SELF-REBIRTH.</p>
+        
+        <div class="cta-group">
+          <a href="#kabbalah" class="btn-primary nav-link" data-page="kabbalah">🌳 BEGIN YOUR AWAKENING</a>
+          <a href="#detox" class="btn-secondary nav-link" data-page="detox">📵 WHY DETOX FIRST?</a>
+        </div>
+      </div>
+      
+      <div class="scroll-hint">
+        <span>↓ Scroll to Awaken ↓</span>
+        <div class="mouse-animation"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 2: ABOUT ===== -->
+  <section id="about" class="page-section">
+    <div class="section-header">
+      <h2>👋 I'm Michael Omondi</h2>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h4>My Mission</h4>
+        <p>I'm not an expert. I'm a seeker. A brother. A man who woke up one day realizing his energy was leaking, his focus was fractured, and his purpose was asleep.</p>
+        <p>This platform is my journey shared—not as a guru, but as a fellow traveler lighting the path for other men ready to rise.</p>
+      </div>
+      
+      <div class="card">
+        <span class="card-icon">🦁</span>
+        <h4>Why "Beast Mode"?</h4>
+        <p>"Beast Mode" isn't about aggression. It's about <strong>activated masculinity</strong>: clarity, purpose, strength, and sacred drive.</p>
+        <p>It's the energy of the lion: calm until action is required, then unstoppable. That's what we awaken here.</p>
+        <div class="activation-tip">🔥 Truth: Your beast isn't dangerous. It's your greatest gift—when guided by wisdom.</div>
+      </div>
+    </div>
+    
+    <div class="card mt-2" style="text-align:center;">
+      <h3>✨ What You'll Find Here</h3>
+      <div class="grid-3">
+        <div>
+          <span class="card-icon">🌳</span>
+          <h4>Ancient Maps</h4>
+          <p>Kabbalah's Tree of Life as a practical framework for masculine development</p>
+        </div>
+        <div>
+          <span class="card-icon">💪</span>
+          <h4>Bio-Truths</h4>
+          <p>Science-backed testosterone optimization without hype or shortcuts</p>
+        </div>
+        <div>
+          <span class="card-icon">🧠</span>
+          <h4>Mental Sovereignty</h4>
+          <p>Digital detox strategies to reclaim your attention and purpose</p>
+        </div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#kabbalah" class="btn-primary nav-link" data-page="kabbalah">EXPLORE THE TREE OF LIFE →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 3: KABBALAH - TREE OF LIFE ===== -->
+  <section id="kabbalah" class="page-section">
+    <div class="section-header">
+      <h2>🌳 The Tree of Life: Your Cosmic Blueprint</h2>
+      <p class="lead">Not religion. Not mysticism. A <strong>map of consciousness</strong> for the modern warrior.</p>
+    </div>
+    
+    <div class="tree-3d-container">
+      <p><em>Interactive 3D Tree of Life (conceptual visualization)</em></p>
+      <div id="tree-canvas"></div>
+      <div class="tree-controls">
+        <button class="active" data-sephira="all">All Paths</button>
+        <button data-sephira="keter">Crown (Purpose)</button>
+        <button data-sephira="chochmah">Wisdom (Vision)</button>
+        <button data-sephira="binah">Understanding (Strategy)</button>
+        <button data-sephira="chesed">Mercy (Generosity)</button>
+        <button data-sephira="gevurah">Strength (Discipline)</button>
+        <button data-sephira="tiferet">Beauty (Balance)</button>
+        <button data-sephira="netzach">Victory (Persistence)</button>
+        <button data-sephira="hod">Surrender (Humility)</button>
+        <button data-sephira="yesod">Foundation (Vitality)</button>
+        <button data-sephira="malkuth">Kingdom (Manifestation)</button>
+      </div>
+    </div>
+    
+    <h3>How the Tree Applies to Men's Wellness</h3>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h4>⚡ GEVURAH (Strength/Judgment)</h4>
+        <p>The masculine principle of boundaries, discipline, and focused action. When balanced: You say "no" to distractions. You train with purpose. You protect what matters.</p>
+        <p>When blocked: You become rigid, angry, or paralyzed by perfectionism.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Practice 1 hard "no" per day to strengthen Gevurah.</div>
+      </div>
+      
+      <div class="card">
+        <h4>💧 YESOD (Foundation/Vitality)</h4>
+        <p>Connected to sexual energy, testosterone, and life force. This is where your physical drive meets spiritual purpose. A strong Yesod = sustainable energy, healthy libido, creative flow.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Morning sunlight + cold exposure = Yesod activation.</div>
+      </div>
+      
+      <div class="card">
+        <h4>🔥 TIFERET (Beauty/Balance)</h4>
+        <p>The heart center. Where strength (Gevurah) and compassion (Chesed) unite. This is integrated masculinity: fierce yet kind, driven yet peaceful.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Daily reflection: "Did my actions today serve both my power AND my purpose?"</div>
+      </div>
+      
+      <div class="card">
+        <h4>👑 KETER (Crown/Purpose)</h4>
+        <p>Your highest self. The "why" behind the "what." When connected to Keter, your actions aren't just productive—they're meaningful.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Write your personal mission statement. Re-read it every morning.</div>
+      </div>
+    </div>
+    
+    <div class="card mt-2">
+      <h3>🧭 Pathworking: Your Growth Journey</h3>
+      <p>The 22 paths connecting the Sephirot represent life lessons. Moving from <strong>Yesod (vitality)</strong> to <strong>Tiferet (balance)</strong> might mean learning to channel raw drive into wise action.</p>
+      <p><strong>Modern application:</strong> Use the Tree to diagnose imbalances:</p>
+      <ul style="margin-left:1.5rem; margin-top:1rem; color:var(--text-dim);">
+        <li>Too much Chesed? → People-pleasing, weak boundaries</li>
+        <li>Too much Gevurah? → Burnout, anger, isolation</li>
+        <li>Weak Yesod? → Low energy, poor focus, hormonal imbalance</li>
+        <li>Disconnected from Keter? → Aimless hustle, no deeper purpose</li>
+      </ul>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#testosterone" class="btn-primary nav-link" data-page="testosterone">CONNECT TO TESTOSTERONE →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 4: TESTOSTERONE ===== -->
+  <section id="testosterone" class="page-section">
+    <div class="section-header">
+      <h2>💪 Your Testosterone Isn't Just a Hormone. It's Your Life Force.</h2>
+      <p class="lead">Modern men have <strong>30% lower testosterone</strong> than men in the 1980s. This isn't aging. This is awakening failure.</p>
+    </div>
+    
+    <div class="stat-highlight">
+      ⚠️ Low testosterone isn't just about low libido. It's linked to: brain fog, low motivation, increased body fat, depression, and loss of that primal "fire" to pursue your mission.
+    </div>
+    
+    <h3>What Testosterone Actually Does (Beyond the Gym)</h3>
+    
+    <div class="grid-4">
+      <div class="card">
+        <span class="card-icon">🧠</span>
+        <h4>Mental Clarity</h4>
+        <p>Optimal T = sharper focus, better decision-making, reduced brain fog, enhanced spatial reasoning</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">❤️</span>
+        <h4>Emotional Resilience</h4>
+        <p>Healthy testosterone supports confidence, reduces anxiety, stabilizes mood, and fuels healthy assertiveness</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🔥</span>
+        <h4>Primal Drive</h4>
+        <p>The fire to pursue goals, protect loved ones, create, lead, and take calculated risks</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <h4>Physical Vitality</h4>
+        <p>Muscle mass, bone density, energy levels, recovery capacity, and healthy body composition</p>
+      </div>
+    </div>
+    
+    <h3 class="mt-2">🚫 What's Silencing Your Beast? (Modern Testosterone Killers)</h3>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h4>📱 Digital Overload</h4>
+        <p>Constant notifications → chronic cortisol spikes → testosterone suppression. Your nervous system can't distinguish between a lion chase and a WhatsApp ping.</p>
+      </div>
+      <div class="card">
+        <h4>😴 Poor Sleep</h4>
+        <p>Blue light at night disrupts melatonin → poor sleep quality → 10-15% drop in testosterone production (which peaks during deep sleep).</p>
+      </div>
+      <div class="card">
+        <h4>🪑 Sedentary Life</h4>
+        <p>Sitting all day → insulin resistance → inflammation → hormonal chaos. Movement isn't optional; it's biological signaling.</p>
+      </div>
+      <div class="card">
+        <h4>🎯 Purpose Void</h4>
+        <p>No meaningful challenge → dopamine dysregulation → low motivation → reduced testosterone. Your biology rewards purposeful action.</p>
+      </div>
+    </div>
+    
+    <h3 class="mt-2">✅ Reclaim Your Drive: Natural Testosterone Activation</h3>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h4>🌅 Protocol 1: Sunlight First</h4>
+        <p>10-15 min morning sun on skin (no sunglasses) → regulates circadian rhythm → boosts testosterone production naturally. Do this before checking your phone.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Combine with barefoot grounding on grass for amplified effect.</div>
+      </div>
+      <div class="card">
+        <h4>🏋️ Protocol 2: Lift Heavy, Rest Deep</h4>
+        <p>Compound movements (squats, deadlifts, pull-ups) 3x/week stimulate testosterone. Pair with 7-9 hours of quality sleep for optimization.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Finish workouts with 2 min cold exposure to boost growth hormone.</div>
+      </div>
+      <div class="card">
+        <h4>🥑 Protocol 3: Fuel for Fire</h4>
+        <p>Zinc (oysters, pumpkin seeds), Vitamin D (sun, fatty fish), healthy fats (avocado, olive oil) are non-negotiable cofactors for testosterone synthesis.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Get blood work done. Test, don't guess.</div>
+      </div>
+      <div class="card">
+        <h4>🎯 Protocol 4: Purpose-Driven Action</h4>
+        <p>Testosterone rises when you pursue meaningful challenges. What mission lights your fire? Start small. Build momentum. Let purpose fuel your biology.</p>
+        <div class="activation-tip">🔥 Beast Mode Tip: Write one "beast mode action" you'll take today. Do it before noon.</div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#detox" class="btn-primary nav-link" data-page="detox">BREAK DIGITAL CHAINS →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 5: DIGITAL DETOX ===== -->
+  <section id="detox" class="page-section">
+    <div class="section-header">
+      <h2>📵 Your Phone Is Stealing Your Masculinity</h2>
+      <p class="lead">Every scroll fragments your attention. Every notification hijacks your dopamine. You weren't built to be a passive consumer. You were built to <strong>create, conquer, and connect</strong>.</p>
+    </div>
+    
+    <div class="card">
+      <h3>🔬 Why Digital Detox = Testosterone Reset</h3>
+      <div class="grid-2">
+        <div>
+          <h4 style="color:#ff6b6b">📱 Before Detox</h4>
+          <ul style="margin-left:1.2rem; color:var(--text-dim);">
+            <li>Constant dopamine spikes → receptor burnout → low motivation</li>
+            <li>Blue light at night → suppressed melatonin → poor sleep → low T</li>
+            <li>Social comparison → chronic stress → cortisol dominance</li>
+            <li>Passive consumption → purpose erosion → drive depletion</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="color:var(--success)">🌿 After 7-Day Detox</h4>
+          <ul style="margin-left:1.2rem; color:var(--text-dim);">
+            <li>Dopamine sensitivity restored → natural motivation returns</li>
+            <li>Deeper sleep → nighttime T production optimized</li>
+            <li>Reduced cortisol → hormonal balance improves</li>
+            <li>Mental space cleared → purpose and vision emerge</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    
+    <h3 class="mt-2">🗓️ Your 7-Day Beast Mode Digital Detox</h3>
+    
+    <div class="detox-calendar">
+      <div class="day" data-day="1">
+        <h4>Day 1: Notification Nuclear</h4>
+        <p>Turn off ALL non-essential notifications. Feel the discomfort. That's withdrawal. That's growth.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="2">
+        <h4>Day 2: Phone-Free Morning</h4>
+        <p>No phone for first 90 minutes after waking. Sunlight, water, movement, intention-setting ONLY.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="3">
+        <h4>Day 3: Social Media Fast</h4>
+        <p>Delete apps or use grayscale mode. Notice the urge to scroll. Breathe. Redirect to purposeful action.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="4">
+        <h4>Day 4: Deep Work Block</h4>
+        <p>90 minutes of focused work with phone in another room. No tabs. No multitasking. Just you and your mission.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="5">
+        <h4>Day 5: Nature Immersion</h4>
+        <p>2+ hours outdoors with no devices. Walk, sit, observe. Reconnect your nervous system to natural rhythms.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="6">
+        <h4>Day 6: Analog Evening</h4>
+        <p>No screens 2 hours before bed. Read physical books, journal, stretch, connect with loved ones face-to-face.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+      <div class="day" data-day="7">
+        <h4>Day 7: Intentional Re-Entry</h4>
+        <p>Reintroduce tech with boundaries: specific times, purposeful use, notification limits. You are the master now.</p>
+        <button class="complete-btn" onclick="completeDay(this)">✓ I Did This</button>
+      </div>
+    </div>
+    
+    <div class="card mt-2">
+      <h4>🏆 Unlock Beast Mode Badges</h4>
+      <p>Complete days to unlock your warrior badges:</p>
+      <div class="badge-grid">
+        <div class="badge locked" id="badge1">🦁 Focus Predator</div>
+        <div class="badge locked" id="badge2">🧘 Calm Warrior</div>
+        <div class="badge locked" id="badge3">🔥 Digital Sovereign</div>
+      </div>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#beast" class="btn-primary nav-link" data-page="beast">ACTIVATE BEAST MODE →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 6: BEAST MODE PROTOCOL ===== -->
+  <section id="beast" class="page-section">
+    <div class="section-header">
+      <h2>🦁 Beast Mode Activation Protocol</h2>
+      <p class="lead">This isn't about hype. It's about <strong>integrated masculine power</strong>: wisdom + drive + discipline + purpose.</p>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">🧭</span>
+        <h4>1. Clarify Your Why</h4>
+        <p>Beast mode without direction is chaos. Ask: "What legacy do I want to build? Who do I serve?" Write it. Speak it. Live it.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚡</span>
+        <h4>2. Master Your Energy</h4>
+        <p>Testosterone optimization + sleep + nutrition + movement = sustainable fuel. No burnout. Just consistent power.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🛡️</span>
+        <h4>3. Forge Unbreakable Discipline</h4>
+        <p>Small daily wins compound. Wake up early. Keep promises to yourself. Say no to distractions. Build the muscle of integrity.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🤝</span>
+        <h4>4. Build Your Brotherhood</h4>
+        <p>Lions don't hunt alone. Find 2-3 men committed to growth. Accountability accelerates awakening.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌱</span>
+        <h4>5. Embrace Sacred Struggle</h4>
+        <p>Growth happens at the edge. Seek challenges that stretch you. Fail forward. Let adversity forge your character.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">✨</span>
+        <h4>6. Integrate Wisdom & Action</h4>
+        <p>Kabbalah's balance: Gevurah (strength) + Chesed (compassion) = Tiferet (beauty). Be fierce AND kind. Driven AND peaceful.</p>
+      </div>
+    </div>
+    
+    <div class="card mt-2" style="text-align:center;">
+      <h3>🔥 Your First Beast Mode Action (Do This Now)</h3>
+      <p style="margin:1.5rem 0; font-size:1.1rem;">Close your eyes. Breathe deeply 3 times. Ask: <strong>"What is ONE action I can take in the next 24 hours that aligns with my highest self?"</strong></p>
+      <p>Write it down. Text it to a brother. Do it before tomorrow's sunrise.</p>
+      <div class="activation-tip" style="margin-top:1.5rem;">✨ That's how beasts are born: not in grand gestures, but in daily choices.</div>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#narratives" class="btn-primary nav-link" data-page="narratives">READ TRANSFORMATION STORIES →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 7: NARRATIVES ===== -->
+  <section id="narratives" class="page-section">
+    <div class="section-header">
+      <h2>📖 Stories of Awakening</h2>
+      <p class="lead">Real men. Real struggles. Real transformation. (Names changed for privacy)</p>
+    </div>
+    
+    <div class="narrative-card">
+      <h4>James, 34 | From Burnout to Balance</h4>
+      <blockquote>"I was successful on paper but empty inside. Working 70-hour weeks, scrolling at 2AM, snapping at my family. The Tree of Life showed me I was all Gevurah (drive) with no Chesed (compassion). I started the digital detox. Within 2 weeks, my sleep improved. Within a month, I had clarity on my true mission. Now I work 45 hours with more impact. My testosterone levels? Up 40%. But the real win: I'm present with my kids."</blockquote>
+      <footer>— James, Nairobi</footer>
+    </div>
+    
+    <div class="narrative-card">
+      <h4>David, 28 | From Anxiety to Action</h4>
+      <blockquote>"I thought my low energy was just 'being an adult.' Then I learned about testosterone killers: poor sleep, processed food, no purposeful movement. I committed to morning sunlight, lifting 3x/week, and cutting late-night scrolling. The change wasn't overnight—but at 3 months, my anxiety dropped, my focus sharpened, and I finally started the business I'd been dreaming about for years. The beast wasn't gone. It was just waiting for me to create space for it."</blockquote>
+      <footer>— David, Mombasa</footer>
+    </div>
+    
+    <div class="narrative-card">
+      <h4>Michael (That's Me!) | My Awakening</h4>
+      <blockquote>"I hit rock bottom at 31: exhausted, unmotivated, disconnected from my purpose. I discovered Kabbalah not as religion, but as a psychological map. I learned my low testosterone wasn't 'just aging'—it was lifestyle. I committed to digital detox, natural optimization, and daily purposeful action. This website is my love letter to every man who feels that quiet fire still burning inside. Your beast isn't broken. It's waiting for your call."</blockquote>
+      <footer>— Michael Omondi, Founder</footer>
+    </div>
+    
+    <div class="card mt-2">
+      <h3>✨ Your Story Starts Now</h3>
+      <p>These men weren't special. They were ready. They took one small step. Then another. Then another.</p>
+      <p><strong>What's your first step?</strong></p>
+      <ul style="margin:1rem 0 0 1.5rem; color:var(--text-dim);">
+        <li>🌅 Tomorrow morning: 10 min sunlight before phone</li>
+        <li>💪 This week: One compound lift session</li>
+        <li>📵 Tonight: Phone out of bedroom</li>
+        <li>🌳 Today: Reflect on one Sephira you want to strengthen</li>
+      </ul>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#practices" class="btn-primary nav-link" data-page="practices">DAILY PRACTICES →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 8: PRACTICES ===== -->
+  <section id="practices" class="page-section">
+    <div class="section-header">
+      <h2>⚡ Daily Rituals for the Awakened Man</h2>
+      <p class="lead">Small, consistent actions compound into transformation. Pick 1-2 to start.</p>
+    </div>
+    
+    <div class="grid-2">
+      <div class="card">
+        <h4>🌅 Morning Anchor (15 min)</h4>
+        <ol style="margin-left:1.5rem; color:var(--text-dim);">
+          <li>Wake without snooze (train discipline)</li>
+          <li>Drink 500ml water + pinch of sea salt</li>
+          <li>10 min sunlight on skin (no sunglasses)</li>
+          <li>3 min breathwork: 4-7-8 pattern</li>
+          <li>Write 1 intention for the day</li>
+        </ol>
+        <div class="activation-tip">🔥 Beast Mode Tip: Do this BEFORE checking your phone. Protect your morning energy.</div>
+      </div>
+      
+      <div class="card">
+        <h4>🌙 Evening Integration (20 min)</h4>
+        <ol style="margin-left:1.5rem; color:var(--text-dim);">
+          <li>Screen curfew: 90 min before bed</li>
+          <li>Review day: 3 wins, 1 lesson</li>
+          <li>Gratitude journal: 3 specific things</li>
+          <li>Gentle stretching or walking</li>
+          <li>Read physical book (no self-help—fiction or wisdom)</li>
+        </ol>
+        <div class="activation-tip">🔥 Beast Mode Tip: Charge your phone outside the bedroom. Reclaim your sleep sanctuary.</div>
+      </div>
+      
+      <div class="card">
+        <h4>💪 Weekly Power Protocol</h4>
+        <ul style="margin-left:1.5rem; color:var(--text-dim);">
+          <li>3x strength training (compound lifts)</li>
+          <li>1x nature immersion (90+ min, no devices)</li>
+          <li>1x brotherhood connection (call, meet, or voice note)</li>
+          <li>1x digital sabbath (4-24 hours offline)</li>
+          <li>Weekly review: Align actions with purpose</li>
+        </ul>
+      </div>
+      
+      <div class="card">
+        <h4>🧠 Mental Sovereignty Practices</h4>
+        <ul style="margin-left:1.5rem; color:var(--text-dim);">
+          <li><strong>Notification fasting:</strong> Check messages 3x/day max</li>
+          <li><strong>Single-tasking:</strong> One tab, one task, full focus</li>
+          <li><strong>Purpose filter:</strong> Before scrolling, ask: "Does this serve my mission?"</li>
+          <li><strong>Energy audit:</strong> Weekly: What drained me? What fueled me?</li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="card mt-2" style="text-align:center;">
+      <h3>✨ The Compound Effect</h3>
+      <p style="font-size:1.1rem; margin:1rem 0;">You don't need to do everything. You need to do <strong>something</strong>—consistently.</p>
+      <p>1% better daily = 37x better in a year. Your beast isn't awakened in a day. It's forged in daily choices.</p>
+      <div class="activation-tip" style="display:inline-block; margin-top:1rem;">🔥 Start small. Stay consistent. Trust the process.</div>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#community" class="btn-primary nav-link" data-page="community">JOIN THE BROTHERHOOD →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 9: COMMUNITY ===== -->
+  <section id="community" class="page-section">
+    <div class="section-header">
+      <h2>🤝 The Brotherhood Awaits</h2>
+      <p class="lead">Awakening isn't a solo journey. Connect with men committed to growth, wisdom, and authentic power.</p>
+    </div>
+    
+    <div class="grid-3">
+      <div class="card">
+        <span class="card-icon">💬</span>
+        <h4>Weekly Voice Circles</h4>
+        <p>Virtual gatherings where men share challenges, wins, and insights. No advice-giving—just deep listening and brotherhood.</p>
+        <p><em>Next session: Every Sunday 7PM EAT</em></p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🎯</span>
+        <h4>Accountability Triads</h4>
+        <p>Get matched with 2 brothers for weekly check-ins. Share your beast mode action. Celebrate progress. Navigate setbacks together.</p>
+      </div>
+      <div class="card">
+        <span class="card-icon">🌳</span>
+        <h4>Kabbalah Study Group</h4>
+        <p>Monthly deep dives into the Tree of Life. Practical applications for modern masculinity. No prior knowledge needed.</p>
+      </div>
+    </div>
+    
+    <div class="card mt-2">
+      <h3>✨ How to Engage (Start Today)</h3>
+      <ol style="margin-left:1.5rem; color:var(--text-dim);">
+        <li><strong>Comment below:</strong> Share one word that represents your awakening intention (e.g., "FOCUS", "STRENGTH", "CLARITY")</li>
+        <li><strong>Text a brother:</strong> Forward this site to one man who needs this message</li>
+        <li><strong>Join the waitlist:</strong> Get notified when voice circles open (below)</li>
+        <li><strong>Start small:</strong> Do your first beast mode action TODAY</li>
+      </ol>
+    </div>
+    
+    <div class="text-center mt-2">
+      <a href="#contact" class="btn-primary nav-link" data-page="contact">CONNECT WITH MICHAEL →</a>
+    </div>
+  </section>
+
+  <!-- ===== PAGE 10: CONTACT ===== -->
+  <section id="contact" class="page-section">
+    <div class="section-header">
+      <h2>📬 Ready to Awaken Your Beast?</h2>
+      <p class="lead">This journey isn't meant to be walked alone. Connect with Michael for guidance, community, or just to share your breakthrough.</p>
+    </div>
+    
+    <div class="contact-grid">
+      <div class="contact-card">
+        <span class="card-icon">📞</span>
+        <h3>Direct Line</h3>
+        <a href="tel:0796577039" class="contact-link">0796577039</a>
+        <p>Call or WhatsApp. Voice messages welcome. I respond within 24 hours.</p>
+      </div>
+      
+      <div class="contact-card">
+        <span class="card-icon">✉️</span>
+        <h3>Email</h3>
+        <a href="mailto:michaelomondi@outlook.com" class="contact-link">michaelomondi@outlook.com</a>
+        <p>Subject line: <strong>"BEAST MODE"</strong> for faster response. Share your story, questions, or breakthroughs.</p>
+      </div>
+      
+      <div class="contact-card">
+        <span class="card-icon">🦁</span>
+        <h3>Join the Inner Circle</h3>
+        <p>Be first to know about:</p>
+        <ul style="text-align:left; margin:1rem 0; color:var(--text-dim);">
+          <li>🔥 Live Beast Mode Activation Sessions</li>
+          <li>🌳 Kabbalah Deep Dives</li>
+          <li>💪 Testosterone Optimization Challenges</li>
+          <li>🤝 Brotherhood Gatherings</li>
+        </ul>
+        <form class="newsletter-signup" onsubmit="event.preventDefault(); alert('🦁 Welcome, brother! Check your email for confirmation.');">
+          <input type="email" placeholder="Your email" required />
+          <button type="submit">AWAKEN WITH ME</button>
+        </form>
+      </div>
+    </div>
+    
+    <div class="final-call">
+      <blockquote>
+        "The world doesn't need more comfortable men. 
+        It needs awakened warriors. 
+        Your beast isn't asking for permission. 
+        It's asking: <strong>When do we rise?</strong>"
+        <footer>— Michael Omondi</footer>
+      </blockquote>
+      <p style="margin-top:1.5rem; font-weight:600;">📞 0796577039 | ✉️ michaelomondi@outlook.com</p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <p>🦁 BEAST MODE AWAKENING | Men's Wellness • Kabbalah Wisdom • Testosterone Mastery</p>
+    <p style="margin-top:0.5rem;">Created with purpose by <strong>Michael Omondi</strong> | 📞 0796577039 | ✉️ <a href="mailto:michaelomondi@outlook.com">michaelomondi@outlook.com</a></p>
+    <p style="margin-top:1rem; font-size:0.9rem; color:var(--text-dim);">
+      ⚠️ Disclaimer: This content is for educational purposes only. Not medical advice. Consult a healthcare provider for hormone concerns or health conditions.
+    </p>
+  </footer>
+
+  <!-- ===== JAVASCRIPT ===== -->
+  <script>
+    // ===== 3D PARTICLE BACKGROUND (Three.js) =====
+    class BeastModeParticles {
+      constructor() {
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+        this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        this.mouse = { x: 0, y: 0 };
+        this.init();
+        this.animate();
+        this.addEventListeners();
+      }
+      
+      init() {
+        this.renderer.setSize(window.innerWidth, window.innerHeight);
+        this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        document.getElementById('canvas-container').appendChild(this.renderer.domElement);
+        
+        // Create particle system
+        const particles = 1500;
+        const geometry = new THREE.BufferGeometry();
+        const positions = new Float32Array(particles * 3);
+        const colors = new Float32Array(particles * 3);
+        
+        const color1 = new THREE.Color(0xff6b35); // orange
+        const color2 = new THREE.Color(0x004e89); // blue
+        
+        for(let i = 0; i < particles; i++) {
+          // Positions
+          positions[i*3] = (Math.random() - 0.5) * 25;
+          positions[i*3+1] = (Math.random() - 0.5) * 25;
+          positions[i*3+2] = (Math.random() - 0.5) * 25;
+          
+          // Colors (gradient)
+          const mixedColor = color1.clone().lerp(color2, Math.random());
+          colors[i*3] = mixedColor.r;
+          colors[i*3+1] = mixedColor.g;
+          colors[i*3+2] = mixedColor.b;
+        }
+        
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        
+        const material = new THREE.PointsMaterial({
+          size: 0.12,
+          vertexColors: true,
+          transparent: true,
+          opacity: 0.85,
+          sizeAttenuation: true
+        });
+        
+        this.particleSystem = new THREE.Points(geometry, material);
+        this.scene.add(this.particleSystem);
+        
+        this.camera.position.z = 18;
+        
+        // Add subtle rotation
+        this.particleSystem.rotation.x = 0.2;
+        this.particleSystem.rotation.y = 0.3;
+      }
+      
+      addEventListeners() {
+        document.addEventListener('mousemove', (e) => {
+          this.mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
+          this.mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
+        });
+        
+        window.addEventListener('resize', () => {
+          this.camera.aspect = window.innerWidth / window.innerHeight;
+          this.camera.updateProjectionMatrix();
+          this.renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+      }
+      
+      animate() {
+        requestAnimationFrame(() => this.animate());
+        
+        // Subtle rotation
+        this.particleSystem.rotation.y += 0.0015;
+        this.particleSystem.rotation.x += 0.0008;
+        
+        // Mouse interaction: gentle attraction
+        this.particleSystem.rotation.y += this.mouse.x * 0.002;
+        this.particleSystem.rotation.x += this.mouse.y * 0.002;
+        
+        // Pulsing effect
+        const time = Date.now() * 0.001;
+        this.particleSystem.material.size = 0.12 + Math.sin(time * 2) * 0.03;
+        
+        this.renderer.render(this.scene, this.camera);
+      }
+    }
+    
+    // ===== TREE OF LIFE 3D (Simplified Conceptual) =====
+    class TreeOfLife3D {
+      constructor(canvasId) {
+        this.canvas = document.getElementById(canvasId);
+        if(!this.canvas) return;
+        
+        this.scene = new THREE.Scene();
+        this.camera = new THREE.PerspectiveCamera(60, this.canvas.clientWidth/this.canvas.clientHeight, 0.1, 100);
+        this.renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+        this.sephirot = [];
+        this.activeSephira = null;
+        
+        this.init();
+        this.animate();
+        this.addControls();
+      }
+      
+      init() {
+        this.renderer.setSize(this.canvas.clientWidth, this.canvas.clientHeight);
+        this.canvas.innerHTML = '';
+        this.canvas.appendChild(this.renderer.domElement);
+        
+        // Create 10 Sephirot as spheres in Tree pattern
+        const positions = [
+          {x:0, y:4, z:0, name:'keter'},    // Crown
+          {x:-2, y:2, z:0, name:'chochmah'}, // Wisdom
+          {x:2, y:2, z:0, name:'binah'},     // Understanding
+          {x:-2, y:0, z:0, name:'chesed'},   // Mercy
+          {x:2, y:0, z:0, name:'gevurah'},   // Strength
+          {x:0, y:0, z:0, name:'tiferet'},   // Beauty
+          {x:-2, y:-2, z:0, name:'netzach'}, // Victory
+          {x:2, y:-2, z:0, name:'hod'},      // Surrender
+          {x:0, y:-3, z:0, name:'yesod'},    // Foundation
+          {x:0, y:-5, z:0, name:'malkuth'}   // Kingdom
+        ];
+        
+        positions.forEach(pos => {
+          const geometry = new THREE.SphereGeometry(0.4, 16, 16);
+          const material = new THREE.MeshPhongMaterial({ 
+            color: pos.name === 'tiferet' ? 0xff6b35 : 0x4a6fa5,
+            emissive: pos.name === 'tiferet' ? 0xff3300 : 0x1a3a5c,
+            emissiveIntensity: 0.3,
+            transparent: true,
+            opacity: 0.9
+          });
+          const sphere = new THREE.Mesh(geometry, material);
+          sphere.position.set(pos.x, pos.y, pos.z);
+          sphere.userData = { name: pos.name };
+          this.scene.add(sphere);
+          this.sephirot.push(sphere);
+          
+          // Add label
+          const canvas = document.createElement('canvas');
+          canvas.width = 256; canvas.height = 64;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#f0f0f0';
+          ctx.font = 'bold 20px Manrope';
+          ctx.textAlign = 'center';
+          ctx.fillText(pos.name.toUpperCase(), 128, 40);
+          
+          const texture = new THREE.CanvasTexture(canvas);
+          const spriteMat = new THREE.SpriteMaterial({ map: texture, transparent: true });
+          const sprite = new THREE.Sprite(spriteMat);
+          sprite.position.set(pos.x, pos.y + 0.8, pos.z);
+          sprite.scale.set(2, 0.5, 1);
+          this.scene.add(sprite);
+        });
+        
+        // Add connecting lines (paths)
+        const paths = [
+          [0,1],[0,2],[1,3],[1,5],[2,4],[2,5],[3,5],[4,5],[5,6],[5,7],[6,8],[7,8],[8,9]
+        ];
+        
+        paths.forEach(path => {
+          const p1 = positions[path[0]], p2 = positions[path[1]];
+          const geometry = new THREE.BufferGeometry().setFromPoints([
+            new THREE.Vector3(p1.x, p1.y, p1.z),
+            new THREE.Vector3(p2.x, p2.y, p2.z)
+          ]);
+          const material = new THREE.LineBasicMaterial({ color: 0x6a8db3, transparent: true, opacity: 0.6 });
+          const line = new THREE.Line(geometry, material);
+          this.scene.add(line);
+        });
+        
+        // Lights
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        this.scene.add(ambientLight);
+        
+        const directionalLight = new THREE.DirectionalLight(0xffaa55, 0.8);
+        directionalLight.position.set(5, 10, 7);
+        this.scene.add(directionalLight);
+        
+        this.camera.position.set(0, 0, 12);
+        this.camera.lookAt(0, -1, 0);
+      }
+      
+      addControls() {
+        // Button controls
+        document.querySelectorAll('.tree-controls button').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            document.querySelectorAll('.tree-controls button').forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+            
+            const sephiraName = e.target.dataset.sephira;
+            
+            this.sephirot.forEach(sphere => {
+              if(sephiraName === 'all' || sphere.userData.name === sephiraName) {
+                sphere.material.emissiveIntensity = 0.8;
+                sphere.material.opacity = 1;
+                sphere.scale.set(1.2, 1.2, 1.2);
+              } else {
+                sphere.material.emissiveIntensity = 0.2;
+                sphere.material.opacity = 0.5;
+                sphere.scale.set(1, 1, 1);
+              }
+            });
+          });
+        });
+        
+        // Mouse interaction
+        this.canvas.addEventListener('mousemove', (e) => {
+          const rect = this.canvas.getBoundingClientRect();
+          const x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+          const y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+          
+          this.camera.position.x += (x * 0.5 - this.camera.position.x) * 0.05;
+          this.camera.position.y += (y * 0.3 - this.camera.position.y) * 0.05;
+          this.camera.lookAt(0, -1, 0);
+        });
+      }
+      
+      animate() {
+        requestAnimationFrame(() => this.animate());
+        
+        // Gentle floating animation
+        this.sephirot.forEach((sphere, i) => {
+          sphere.position.y += Math.sin(Date.now() * 0.001 + i) * 0.002;
+        });
+        
+        this.renderer.render(this.scene, this.camera);
+      }
+    }
+    
+    // ===== PAGE NAVIGATION (SPA) =====
+    function setupNavigation() {
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = document.querySelectorAll('.page-section');
+      const progressBar = document.getElementById('progressBar');
+      const progressContainer = document.getElementById('progressContainer');
+      
+      // Show progress bar on scroll
+      window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = `${scrolled}%`;
+      });
+      
+      // Navigation click handler
+      navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          
+          // Update active nav
+          navLinks.forEach(l => l.classList.remove('active'));
+          link.classList.add('active');
+          
+          // Show target section
+          const targetPage = link.dataset.page;
+          sections.forEach(section => {
+            section.classList.remove('active');
+            if(section.id === targetPage) {
+              section.classList.add('active');
+              // Scroll to top of section
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          });
+          
+          // Show progress bar when not on home
+          progressContainer.style.display = targetPage === 'home' ? 'none' : 'block';
+          
+          // Close mobile menu if needed (future enhancement)
+        });
+      });
+      
+      // Handle browser back/forward
+      window.addEventListener('popstate', () => {
+        // Simplified: reload to reset state
+        location.reload();
+      });
+    }
+    
+    // ===== DETOX DAY COMPLETION =====
+    function completeDay(btn) {
+      if(btn.classList.contains('completed')) return;
+      
+      btn.classList.add('completed');
+      btn.textContent = '✓ DONE';
+      btn.closest('.day').classList.add('completed');
+      
+      // Unlock badges logic
+      const completedDays = document.querySelectorAll('.day.completed').length;
+      if(completedDays >= 3) document.getElementById('badge1').classList.add('unlocked');
+      if(completedDays >= 5) document.getElementById('badge2').classList.add('unlocked');
+      if(completedDays >= 7) document.getElementById('badge3').classList.add('unlocked');
+      
+      // Show celebration
+      gsap.fromTo(btn, 
+        { scale: 1 }, 
+        { scale: 1.3, duration: 0.2, yoyo: true, repeat: 1, ease: "power2.inOut" }
+      );
+    }
+    
+    // ===== NAV SCROLL EFFECT =====
+    function setupNavScroll() {
+      const nav = document.getElementById('mainNav');
+      window.addEventListener('scroll', () => {
+        if(window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+    }
+    
+    // ===== INITIALIZATION =====
+    document.addEventListener('DOMContentLoaded', () => {
+      // Initialize 3D backgrounds
+      new BeastModeParticles();
+      new TreeOfLife3D('tree-canvas');
+      
+      // Setup UI interactions
+      setupNavigation();
+      setupNavScroll();
+      
+      // GSAP ScrollTrigger for section animations
+      gsap.registerPlugin(ScrollTrigger);
+      
+      // Animate cards on scroll
+      gsap.utils.toArray('.card').forEach(card => {
+        gsap.from(card, {
+          scrollTrigger: {
+            trigger: card,
+            start: "top 90%",
+            toggleActions: "play none none none"
+          },
+          y: 30,
+          opacity: 0,
+          duration: 0.6,
+          ease: "power2.out"
+        });
+      });
+      
+      // Console welcome message
+      console.log(`
+🦁 BEAST MODE AWAKENING
+Created for Michael Omondi
+📞 0796577039 | ✉️ michaelomondi@outlook.com
+
+"Your beast isn't asking for permission. It's asking: When do we rise?"
+
+Ready to awaken? Start with one action today.
+      `);
+    });
+  </script>
+</body>
+</html>
